@@ -1,0 +1,188 @@
+<%- include("layout", { title: "Dashboard" }) %>
+
+  <div class="container-fluid">
+
+    <h3 class="mb-4">Dashboard Geral</h3>
+    <h1>TESTE MANUS 123</h1>
+
+    <!-- SEÇÃO DE ESTATÍSTICAS (FORNECIDA PELO USUÁRIO) -->
+    <div class="row">
+
+      <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+          <h5><i class="bi bi-people"></i> Alunos</h5>
+          <p class="fs-3 fw-bold">
+            <%= stats.students %>
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+          <h5><i class="bi bi-person-badge"></i> Professores</h5>
+          <p class="fs-3 fw-bold">
+            <%= stats.teachers %>
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+          <h5><i class="bi bi-person-heart"></i> Encarregados</h5>
+          <p class="fs-3 fw-bold">
+            <%= stats.guardians %>
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+          <h5><i class="bi bi-journal-bookmark"></i> Disciplinas</h5>
+          <p class="fs-3 fw-bold">
+            <%= stats.subjects %>
+          </p>
+        </div>
+      </div>
+
+    </div>
+    <!-- FIM DA SEÇÃO DE ESTATÍSTICAS -->
+
+
+    <!-- SEÇÃO DE UTILIZADORES -->
+    <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+      <h3>Utilizadores</h3>
+      <%# Rota para o formulário de criação de usuário que definimos na fase 2 %>
+        <a href="/admin/users/new" class="btn btn-success">
+          <i class="bi bi-plus-circle"></i> Novo Utilizador
+        </a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%# Assumindo que a variável 'users' é passada para a view %>
+            <% if (typeof users !=='undefined' && users.length> 0) { %>
+              <% users.forEach(user=> { %>
+                <tr>
+                  <td>
+                    <%= user.name %>
+                  </td>
+                  <td>
+                    <%= user.email %>
+                  </td>
+                  <td>
+                    <%= user.role %>
+                  </td>
+                  <td>
+                    <a href="/admin/users/edit/<%= user._id %>" class="btn btn-sm btn-info">Editar</a>
+                    <button onclick="deleteUser('<%= user._id %>')" class="btn btn-sm btn-danger">Apagar</button>
+                  </td>
+                </tr>
+                <% }) %>
+                  <% } else { %>
+                    <tr>
+                      <td colspan="4">Nenhum utilizador encontrado.</td>
+                    </tr>
+                    <% } %>
+        </tbody>
+      </table>
+    </div>
+    <!-- FIM DA SEÇÃO DE UTILIZADORES -->
+
+
+    <!-- SEÇÃO DE TURMAS -->
+    <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+      <h3>Turmas</h3>
+      <a href="/admin/classes/new" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Nova Turma
+      </a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Nome da Turma</th>
+            <th>Ano Letivo</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%# Assumindo que a variável 'classes' é passada para a view %>
+            <% if (typeof classes !=='undefined' && classes.length> 0) { %>
+              <% classes.forEach(classItem=> { %>
+                <tr>
+                  <td>
+                    <%= classItem.name %>
+                  </td>
+                  <td>
+                    <%= classItem.academicYear %>
+                  </td>
+                  <td>
+                    <a href="/admin/classes/edit/<%= classItem._id %>" class="btn btn-sm btn-info">Editar</a>
+                  </td>
+                </tr>
+                <% }) %>
+                  <% } else { %>
+                    <tr>
+                      <td colspan="3">Nenhuma turma encontrada.</td>
+                    </tr>
+                    <% } %>
+        </tbody>
+      </table>
+    </div>
+    <!-- FIM DA SEÇÃO DE TURMAS -->
+
+
+    <!-- SEÇÃO DE AVISOS -->
+    <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+      <h3>Avisos</h3>
+      <a href="/admin/notices/new" class="btn btn-warning">
+        <i class="bi bi-plus-circle"></i> Novo Aviso
+      </a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Conteúdo</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%# Assumindo que a variável 'notices' é passada para a view %>
+            <% if (typeof notices !=='undefined' && notices.length> 0) { %>
+              <% notices.forEach(notice=> { %>
+                <tr>
+                  <td>
+                    <%= notice.title %>
+                  </td>
+                  <td>
+                    <%= notice.content.substring(0, 50) %>...
+                  </td>
+                  <td>
+                    <a href="/admin/notices/edit/<%= notice._id %>" class="btn btn-sm btn-info">Editar</a>
+                  </td>
+                </tr>
+                <% }) %>
+                  <% } else { %>
+                    <tr>
+                      <td colspan="3">Nenhum aviso encontrado.</td>
+                    </tr>
+                    <% } %>
+        </tbody>
+      </table>
+    </div>
+    <!-- FIM DA SEÇÃO DE AVISOS -->
+
+  </div>

@@ -1,0 +1,160 @@
+/* Modern Design System for SIGE */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #0f172a;
+    /* Navy Blue */
+    --accent-color: #3b82f6;
+    /* Bright Blue */
+    --bg-light: #f8fafc;
+    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --card-radius: 12px;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-light);
+    color: #1e293b;
+}
+
+/* Navbar Modernization */
+.navbar {
+    background-color: var(--primary-color) !important;
+    padding: 1rem 0;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Dashboard Cards */
+.card {
+    border: none;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.card h5 {
+    color: #64748b;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.card .fs-3 {
+    color: var(--primary-color);
+}
+
+/* Tables Modernization */
+.table {
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    background-color: white;
+    box-shadow: var(--card-shadow);
+}
+
+.table thead {
+    background-color: #f1f5f9;
+}
+
+.table thead th {
+    border: none;
+    color: #475569;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 1rem;
+}
+
+.table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-success {
+    background-color: #10b981;
+    border-color: #10b981;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 0.625rem 0.75rem;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: var(--accent-color);
+}
+
+/* Login Page specific */
+#login-form {
+    max-width: 400px;
+    margin: 100px auto;
+    background: white;
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+#login-form h2 {
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Messaging Component */
+#message-center .list-group-item {
+    border: none;
+    margin-bottom: 0.75rem;
+    border-radius: var(--card-radius) !important;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+#message-center .list-group-item:hover {
+    background-color: #f8fafc;
+    transform: translateY(-2px);
+    border-color: #e2e8f0;
+}
+
+.unread-message {
+    border-left: 4px solid var(--accent-color) !important;
+    background-color: #eff6ff !important;
+}
+
+#unread-count-badge {
+    font-size: 0.65rem;
+    padding: 0.4em 0.6em;
+    font-weight: 700;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+.msg-tab-active {
+    background-color: var(--accent-color) !important;
+    color: white !important;
+}

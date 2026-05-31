@@ -1,0 +1,33 @@
+<div class="sidebar">
+  <ul>
+
+    <!-- Itens comuns a todos -->
+    <li><a href="/dashboard">Dashboard</a></li>
+
+    <% if (user.role === "admin") { %>
+      <li><a href="/admin/users">Gestão de Utilizadores</a></li>
+      <li><a href="/admin/classes">Gestão de Turmas</a></li>
+      <li><a href="/admin/announcements">Avisos Globais</a></li>
+    <% } %>
+
+    <% if (user.role === "teacher") { %>
+      <li><a href="/teacher/classes">Minhas Turmas</a></li>
+      <li><a href="/teacher/grades">Lançar Notas</a></li>
+      <li><a href="/teacher/announcements">Avisos da Turma</a></li>
+    <% } %>
+
+    <% if (user.role === "student") { %>
+      <li><a href="/student/grades">As Minhas Notas</a></li>
+      <li><a href="/student/schedule">Horário</a></li>
+      <li><a href="/student/announcements">Avisos</a></li>
+    <% } %>
+
+    <% if (user.role === "guardian") { %>
+      <li><a href="/guardian/student">Desempenho do Educando</a></li>
+      <li><a href="/guardian/attendance">Faltas</a></li>
+      <li><a href="/guardian/announcements">Avisos</a></li>
+    <% } %>
+
+    <li><a href="/logout">Sair</a></li>
+  </ul>
+</div>

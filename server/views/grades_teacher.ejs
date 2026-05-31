@@ -1,0 +1,32 @@
+<h3>Notas da Turma</h3>
+<table class="table" id="gradesTable">
+  <thead>
+    <tr>
+      <th>Aluno</th>
+      <th>Disciplina</th>
+      <th>Nota</th>
+      <th>Turma</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<!-- Modal para adicionar nota -->
+<div class="modal fade" id="gradeModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Adicionar Nota</h5></div>
+      <div class="modal-body">
+        <select id="studentSelect" class="form-select mb-2"></select>
+        <select id="classSelect" class="form-select mb-2"></select>
+        <input type="text" id="subjectInput" class="form-control mb-2" placeholder="Disciplina">
+        <input type="number" id="scoreInput" class="form-control mb-2" placeholder="Nota">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="addGrade()">Salvar</button>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

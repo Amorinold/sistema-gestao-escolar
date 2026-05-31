@@ -1,0 +1,15 @@
+<%- include("../layout", { title: "Editar Professor" }) %>
+
+<div class="container mt-4">
+  <h3>Editar Professor</h3>
+
+  <form action="/teachers/<%= teacher._id %>?_method=PUT" method="POST">
+    <div class="mb-3">
+      <label class="form-label">Disciplina</label>
+      <input type="text" name="subject" value="<%= teacher.subject %>" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Actualizar</button>
+    <a href="/teachers" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>

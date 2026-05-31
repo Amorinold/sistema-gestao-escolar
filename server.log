@@ -1,0 +1,409 @@
+
+> sistema-gestao-escolar@1.0.0 start
+> node server/app.js
+
+Server a correr na porta 3000
+✅ Base de dados conectada!
+[0mPOST /api/auth/login [32m200[0m 178.596 ms - 282[0m
+[0mGET /api/classes [32m200[0m 34.074 ms - 2303[0m
+[0mGET /api/students [32m200[0m 13.954 ms - 3107[0m
+[0mGET /admin/users [32m200[0m 7.908 ms - 5103[0m
+[0mGET /admin/users [36m304[0m 9.017 ms - -[0m
+[0mGET /api/classes [36m304[0m 9.693 ms - -[0m
+[0mGET /api/notices [36m304[0m 5.357 ms - -[0m
+[0mGET /api/notices [36m304[0m 4.835 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 156.384 ms - 282[0m
+[0mPOST /api/subjects [32m201[0m 28.845 ms - 182[0m
+[0mPOST /api/users [32m201[0m 189.952 ms - 287[0m
+[0mPOST /api/teachers [32m201[0m 7.437 ms - 113[0m
+[0mGET /api/classes [32m200[0m 9.135 ms - 2303[0m
+[0mPOST /api/users [32m201[0m 146.479 ms - 286[0m
+[0mPOST /api/students/enroll [32m200[0m 22.522 ms - 248[0m
+[0mPOST /api/auth/login [32m200[0m 131.798 ms - 285[0m
+[0mPOST /api/grades [32m201[0m 7.209 ms - 226[0m
+[0mPOST /api/attendance [32m201[0m 6.970 ms - 207[0m
+[0mPOST /api/auth/login [32m200[0m 137.007 ms - 284[0m
+[0mGET /api/students/me [32m200[0m 9.652 ms - 648[0m
+[0mGET /api/grades/student/6966a162a18c8b3985931401 [32m200[0m 12.136 ms - 349[0m
+[0mGET /api/attendance/student/6966a162a18c8b3985931401 [32m200[0m 11.994 ms - 330[0m
+[0mGET /? [32m200[0m 4.225 ms - 12872[0m
+[0mGET /js/globals.js [32m200[0m 1.375 ms - 53[0m
+[0mGET /js/ui.js [32m200[0m 3.669 ms - 4625[0m
+[0mGET /js/auth.js [32m200[0m 3.613 ms - 1809[0m
+[0mGET /js/users.js [32m200[0m 3.753 ms - 3050[0m
+[0mGET /js/classes.js [32m200[0m 4.123 ms - 938[0m
+[0mGET /js/students.js [32m200[0m 4.490 ms - 3942[0m
+[0mGET /js/notices.js [32m200[0m 3.937 ms - 2155[0m
+[0mGET /js/academic.js [32m200[0m 1.930 ms - 11349[0m
+[0mPOST /api/auth/login [32m200[0m 152.749 ms - 288[0m
+[0mGET /api/classes [32m200[0m 13.675 ms - 2497[0m
+[0mGET /api/students [32m200[0m 21.546 ms - 3416[0m
+[0mGET /api/notices [36m304[0m 22.283 ms - -[0m
+[0mGET /api/classes [36m304[0m 15.466 ms - -[0m
+[0mGET /api/users [33m403[0m 5.536 ms - 28[0m
+[0mGET / [32m200[0m 1.064 ms - 12872[0m
+[0mGET /js/globals.js [36m304[0m 1.029 ms - -[0m
+[0mGET /js/users.js [36m304[0m 0.609 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 0.855 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 0.914 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 0.551 ms - -[0m
+[0mGET /js/students.js [36m304[0m 0.364 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 0.769 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.822 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 144.872 ms - 282[0m
+[0mGET /admin/users [32m200[0m 15.589 ms - 5426[0m
+[0mGET /api/classes [36m304[0m 30.876 ms - -[0m
+[0mGET /api/notices [36m304[0m 24.175 ms - -[0m
+[0mGET /api/students [36m304[0m 31.534 ms - -[0m
+[0mGET /api/users [32m200[0m 7.994 ms - 5426[0m
+[0mGET /api/classes [36m304[0m 16.239 ms - -[0m
+[0mGET / [36m304[0m 0.615 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 0.882 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 2.182 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 3.963 ms - -[0m
+[0mGET /js/users.js [36m304[0m 4.166 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 4.295 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 5.046 ms - -[0m
+[0mGET /js/students.js [36m304[0m 2.390 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.984 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 161.433 ms - 306[0m
+[0mGET / [36m304[0m 1.106 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 3.688 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 3.182 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 3.052 ms - -[0m
+[0mGET /js/users.js [36m304[0m 3.111 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 3.185 ms - -[0m
+[0mGET /js/students.js [36m304[0m 3.289 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 0.916 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.769 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 161.874 ms - 306[0m
+[0mGET / [36m304[0m 0.452 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 0.638 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 3.516 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 2.816 ms - -[0m
+[0mGET /js/users.js [36m304[0m 3.496 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 3.498 ms - -[0m
+[0mGET /js/students.js [36m304[0m 5.289 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 5.505 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.831 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 154.353 ms - 282[0m
+[0mGET /admin/users [36m304[0m 11.659 ms - -[0m
+[0mGET /api/classes [36m304[0m 17.555 ms - -[0m
+[0mGET /api/notices [36m304[0m 21.156 ms - -[0m
+[0mGET /api/students [36m304[0m 25.010 ms - -[0m
+[0mGET /? [36m304[0m 0.646 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 3.609 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 4.182 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 3.564 ms - -[0m
+[0mGET /js/users.js [36m304[0m 3.345 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 3.313 ms - -[0m
+[0mGET /js/students.js [36m304[0m 0.545 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 1.977 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 1.747 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 164.892 ms - 282[0m
+[0mGET /admin/users [36m304[0m 7.210 ms - -[0m
+[0mGET /api/classes [36m304[0m 22.327 ms - -[0m
+[0mGET /api/students [36m304[0m 23.167 ms - -[0m
+[0mGET /api/notices [36m304[0m 18.519 ms - -[0m
+[0mGET /? [36m304[0m 0.673 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 1.403 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 1.786 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 2.381 ms - -[0m
+[0mGET /js/users.js [36m304[0m 2.264 ms - -[0m
+[0mGET /js/students.js [36m304[0m 1.039 ms - -[0m
+[0mGET /js/classes.js [32m200[0m 2.444 ms - 2151[0m
+[0mGET /js/notices.js [36m304[0m 0.849 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 1.032 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 164.335 ms - 282[0m
+[0mGET /admin/users [36m304[0m 17.561 ms - -[0m
+[0mGET /api/classes [36m304[0m 21.021 ms - -[0m
+[0mGET /api/notices [36m304[0m 21.652 ms - -[0m
+[0mGET /api/students [36m304[0m 29.578 ms - -[0m
+Error: Class validation failed: year: Path `year` is required.
+    at ValidationError.inspect (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/mongoose/lib/error/validation.js:50:26)
+    at formatValue (node:internal/util/inspect:897:19)
+    at inspect (node:internal/util/inspect:409:10)
+    at formatWithOptionsInternal (node:internal/util/inspect:2644:40)
+    at formatWithOptions (node:internal/util/inspect:2506:10)
+    at console.value (node:internal/console/constructor:356:14)
+    at console.error (node:internal/console/constructor:423:61)
+    at file:///home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/server/routes/classes.js:19:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  errors: {
+    year: ValidatorError: Path `year` is required.
+        at validate (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/mongoose/lib/schematype.js:1365:13)
+        at SchemaType.doValidate (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/mongoose/lib/schematype.js:1349:7)
+        at /home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/mongoose/lib/document.js:3004:18
+        at process.processTicksAndRejections (node:internal/process/task_queues:84:11) {
+      properties: [Object],
+      kind: 'required',
+      path: 'year',
+      value: undefined,
+      reason: undefined,
+      Symbol(mongoose:validatorError): true
+    }
+  },
+  _message: 'Class validation failed'
+}
+[0mPOST /api/classes [31m500[0m 90.301 ms - 33[0m
+Error: Class validation failed: year: Path `year` is required.
+    at ValidationError.inspect (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/mongoose/lib/error/validation.js:50:26)
+    at formatValue (node:internal/util/inspect:897:19)
+    at inspect (node:internal/util/inspect:409:10)
+    at formatWithOptionsInternal (node:internal/util/inspect:2644:40)
+    at formatWithOptions (node:internal/util/inspect:2506:10)
+    at console.value (node:internal/console/constructor:356:14)
+    at console.error (node:internal/console/constructor:423:61)
+    at file:///home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/server/routes/classes.js:19:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  errors: {
+    year: ValidatorError: Path `year` is required.
+        at validate (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/mongoose/lib/schematype.js:1365:13)
+        at SchemaType.doValidate (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/mongoose/lib/schematype.js:1349:7)
+        at /home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/mongoose/lib/document.js:3004:18
+        at process.processTicksAndRejections (node:internal/process/task_queues:84:11) {
+      properties: [Object],
+      kind: 'required',
+      path: 'year',
+      value: undefined,
+      reason: undefined,
+      Symbol(mongoose:validatorError): true
+    }
+  },
+  _message: 'Class validation failed'
+}
+[0mPOST /api/classes [31m500[0m 8.178 ms - 33[0m
+[0mGET /? [36m304[0m 0.876 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 0.482 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 0.988 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 1.368 ms - -[0m
+[0mGET /js/users.js [36m304[0m 0.595 ms - -[0m
+[0mGET /js/students.js [36m304[0m 1.275 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 1.006 ms - -[0m
+[0mGET /js/classes.js [32m200[0m 3.136 ms - 2127[0m
+[0mGET /js/academic.js [36m304[0m 0.353 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 113.188 ms - 282[0m
+[0mGET /admin/users [36m304[0m 11.864 ms - -[0m
+[0mGET /api/classes [36m304[0m 18.530 ms - -[0m
+[0mGET /api/notices [36m304[0m 23.455 ms - -[0m
+[0mGET /api/students [36m304[0m 29.153 ms - -[0m
+[0mPOST /api/classes [32m201[0m 11.688 ms - 176[0m
+[0mGET /api/classes [32m200[0m 26.320 ms - 2674[0m
+[0mGET /api/users [36m304[0m 17.930 ms - -[0m
+[0mGET /api/classes [36m304[0m 15.278 ms - -[0m
+[0mPOST /api/students/enroll [32m200[0m 28.793 ms - 248[0m
+[0mGET /api/students [32m200[0m 15.095 ms - 3723[0m
+[0mPOST /api/notices [32m201[0m 102.516 ms - 29[0m
+[0mGET /api/notices [32m200[0m 11.424 ms - 379[0m
+[0mGET /? [32m200[0m 2.293 ms - 14595[0m
+[0mGET /js/globals.js [36m304[0m 3.182 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 2.783 ms - -[0m
+[0mGET /js/users.js [36m304[0m 2.804 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 1.532 ms - -[0m
+[0mGET /js/subjects.js [32m200[0m 8.360 ms - 2495[0m
+[0mGET /js/ui.js [32m200[0m 7.704 ms - 5269[0m
+[0mGET /js/students.js [36m304[0m 1.041 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 0.816 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.829 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 153.250 ms - 282[0m
+[0mGET /admin/users [36m304[0m 13.934 ms - -[0m
+[0mGET /api/subjects [32m200[0m 24.244 ms - 2197[0m
+[0mGET /api/classes [32m200[0m 30.944 ms - 2867[0m
+[0mGET /api/notices [36m304[0m 32.015 ms - -[0m
+[0mGET /api/students [36m304[0m 36.373 ms - -[0m
+[0mGET /? [36m304[0m 0.727 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 1.410 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 2.361 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 3.243 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 3.556 ms - -[0m
+[0mGET /js/users.js [36m304[0m 3.734 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 3.777 ms - -[0m
+[0mGET /js/students.js [36m304[0m 3.859 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 0.724 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.974 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 157.198 ms - 288[0m
+[0mGET /api/classes [36m304[0m 12.411 ms - -[0m
+[0mGET /api/notices [36m304[0m 17.538 ms - -[0m
+[0mGET /api/students [36m304[0m 23.804 ms - -[0m
+[0mGET /api/classes [36m304[0m 11.902 ms - -[0m
+[0mGET /? [36m304[0m 1.049 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 2.451 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 2.276 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 2.920 ms - -[0m
+[0mGET /js/users.js [36m304[0m 3.017 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 3.016 ms - -[0m
+[0mGET /js/students.js [36m304[0m 1.878 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 2.599 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 1.800 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 2.355 ms - -[0m
+[0mPOST /api/auth/login [33m400[0m 4.447 ms - 36[0m
+[0mPOST /api/auth/login [32m200[0m 159.032 ms - 282[0m
+[0mGET /admin/users [36m304[0m 8.797 ms - -[0m
+[0mGET /api/classes [36m304[0m 16.943 ms - -[0m
+[0mGET /api/notices [36m304[0m 13.877 ms - -[0m
+[0mGET /api/students [36m304[0m 26.228 ms - -[0m
+[0mGET /api/subjects [36m304[0m 11.072 ms - -[0m
+[0mPOST /api/subjects [33m400[0m 7.338 ms - 71[0m
+[0mGET /? [36m304[0m 0.423 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 2.528 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 1.409 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 3.458 ms - -[0m
+[0mGET /js/users.js [36m304[0m 2.368 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 2.494 ms - -[0m
+[0mGET /js/students.js [36m304[0m 1.884 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 1.215 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 1.488 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.402 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 166.660 ms - 288[0m
+[0mGET /api/classes [36m304[0m 12.833 ms - -[0m
+[0mGET /api/notices [36m304[0m 15.440 ms - -[0m
+[0mGET /api/students [36m304[0m 20.152 ms - -[0m
+[0mGET /api/classes [36m304[0m 12.711 ms - -[0m
+[0mGET /api/subjects [36m304[0m 4.803 ms - -[0m
+[0mGET /? [36m304[0m 0.687 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 1.874 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 1.459 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 2.884 ms - -[0m
+[0mGET /js/users.js [36m304[0m 1.791 ms - -[0m
+[0mGET /js/students.js [36m304[0m 1.369 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 2.130 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 0.992 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 1.106 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 1.883 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 139.448 ms - 282[0m
+[0mGET /admin/users [36m304[0m 14.507 ms - -[0m
+[0mGET /api/notices [36m304[0m 19.221 ms - -[0m
+[0mGET /api/subjects [36m304[0m 25.340 ms - -[0m
+[0mGET /api/students [36m304[0m 28.769 ms - -[0m
+[0mGET /api/classes [36m304[0m 34.815 ms - -[0m
+[0mPOST /api/subjects [33m400[0m 7.401 ms - 71[0m
+[0mPOST /api/subjects [32m201[0m 11.359 ms - 127[0m
+[0mGET /api/subjects [32m200[0m 15.746 ms - 2325[0m
+[0mGET /? [36m304[0m 0.663 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 0.478 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 0.833 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 2.063 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 1.963 ms - -[0m
+[0mGET /js/users.js [36m304[0m 1.822 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 1.715 ms - -[0m
+[0mGET /js/students.js [36m304[0m 1.806 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 2.015 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.353 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 164.079 ms - 288[0m
+[0mGET /api/classes [36m304[0m 16.910 ms - -[0m
+[0mGET /api/notices [36m304[0m 19.544 ms - -[0m
+[0mGET /api/students [36m304[0m 24.732 ms - -[0m
+[0mGET /api/classes [36m304[0m 12.108 ms - -[0m
+[0mGET /api/subjects [36m304[0m 10.322 ms - -[0m
+[0mGET /api/students [36m304[0m 19.298 ms - -[0m
+[0mGET /api/teachers/me [32m200[0m 15.195 ms - 221[0m
+[0mPOST /api/grades [32m201[0m 10.420 ms - 226[0m
+[0mGET /api/subjects [36m304[0m 8.107 ms - -[0m
+[0mGET /api/students [36m304[0m 24.257 ms - -[0m
+[0mPOST /api/attendance [32m201[0m 10.661 ms - 207[0m
+[0mGET /? [36m304[0m 0.537 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 0.964 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 0.531 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 1.035 ms - -[0m
+[0mGET /js/users.js [36m304[0m 0.784 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 0.827 ms - -[0m
+[0mGET /js/students.js [36m304[0m 1.356 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 1.387 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.643 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 0.730 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 134.224 ms - 306[0m
+[0mGET /? [36m304[0m 0.701 ms - -[0m
+[0mGET /js/globals.js [36m304[0m 1.000 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 3.256 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 3.865 ms - -[0m
+[0mGET /js/users.js [36m304[0m 3.873 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 4.748 ms - -[0m
+[0mGET /js/students.js [36m304[0m 5.063 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 0.450 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 0.978 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.962 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 164.141 ms - 306[0m
+[0mGET /? [32m200[0m 1.353 ms - 15712[0m
+[0mGET /js/globals.js [36m304[0m 0.613 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 1.436 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 1.607 ms - -[0m
+[0mGET /js/users.js [36m304[0m 2.462 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 1.798 ms - -[0m
+[0mGET /js/students.js [36m304[0m 2.518 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 1.216 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 0.920 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 1.690 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 120.732 ms - 306[0m
+[0mGET /api/notices [36m304[0m 6.213 ms - -[0m
+[0mGET /api/students/me [32m200[0m 7.862 ms - 430[0m
+[0mGET /api/students/me [36m304[0m 9.319 ms - -[0m
+[0mGET /api/grades/student/6966a79ba18c8b398593147b [32m200[0m 9.223 ms - 324[0m
+[0mGET /api/attendance/student/6966a79ba18c8b398593147b [32m200[0m 6.921 ms - 305[0m
+[0mGET /? [36m302[0m 3.767 ms - 35[0m
+[0mGET /login [36m304[0m 123.770 ms - -[0m
+[0mGET /login [32m200[0m 2.800 ms - 769[0m
+[0mGET /favicon.ico [33m404[0m 1.523 ms - 150[0m
+[0mGET /login [36m304[0m 1.540 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 117.966 ms - 282[0m
+[0mPOST /api/auth/login [32m200[0m 129.148 ms - 282[0m
+[0mPOST /api/auth/login [32m200[0m 140.864 ms - 282[0m
+[0mPOST /api/auth/login [32m200[0m 116.655 ms - 282[0m
+[0mGET /favicon.ico [33m404[0m 0.830 ms - 150[0m
+[0mGET /login [36m304[0m 1.346 ms - -[0m
+[0mGET /login [36m304[0m 1.880 ms - -[0m
+[0mGET /login [36m304[0m 0.968 ms - -[0m
+[0mGET /login [36m304[0m 1.101 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 121.175 ms - 282[0m
+[0mPOST /api/auth/login [32m200[0m 124.003 ms - 282[0m
+[0mPOST /api/auth/login [32m200[0m 140.039 ms - 282[0m
+[0mPOST /api/auth/login [32m200[0m 143.874 ms - 282[0m
+[0mPOST /api/auth/login [32m200[0m 150.143 ms - 282[0m
+[0mPOST /api/auth/login [32m200[0m 149.532 ms - 282[0m
+[0mGET / [36m302[0m 0.793 ms - 35[0m
+[0mGET /login [31m500[0m 2.326 ms - 1732[0m
+Error: Failed to lookup view "login" in views directory "/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/server/views"
+    at app.render (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/express/lib/application.js:597:17)
+    at ServerResponse.render (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/express/lib/response.js:1049:7)
+    at file:///home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/server/app.js:64:37
+    at Layer.handle [as handle_request] (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/express/lib/router/layer.js:95:5)
+    at /home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/express/lib/router/index.js:284:15
+    at router.process_params (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/amorim/Amorim/Projects/NodeJS/SIGE/sistema-gestao-escolar/node_modules/express/lib/router/index.js:280:10)
+[0mGET /login [32m200[0m 2.363 ms - 910[0m
+[0mPOST /api/auth/login [32m200[0m 144.792 ms - 282[0m
+[0mPOST /api/auth/login [32m200[0m 120.961 ms - 282[0m
+[0mGET / [32m200[0m 1.322 ms - 15712[0m
+[0mGET /js/globals.js [36m304[0m 0.968 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 0.538 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 3.226 ms - -[0m
+[0mGET /js/users.js [36m304[0m 3.935 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 4.419 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 5.262 ms - -[0m
+[0mGET /js/students.js [36m304[0m 5.572 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 5.790 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 0.478 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 159.542 ms - 282[0m
+[0mGET /admin/users [36m304[0m 16.636 ms - -[0m
+[0mGET /api/classes [36m304[0m 21.077 ms - -[0m
+[0mGET /api/notices [36m304[0m 22.343 ms - -[0m
+[0mGET /api/students [36m304[0m 26.190 ms - -[0m
+[0mGET /api/subjects [36m304[0m 28.235 ms - -[0m
+[0mGET / [32m200[0m 1.749 ms - 15972[0m
+[0mGET /js/globals.js [36m304[0m 0.638 ms - -[0m
+[0mGET /js/ui.js [36m304[0m 3.420 ms - -[0m
+[0mGET /js/auth.js [36m304[0m 1.889 ms - -[0m
+[0mGET /js/users.js [36m304[0m 1.834 ms - -[0m
+[0mGET /js/classes.js [36m304[0m 1.810 ms - -[0m
+[0mGET /js/subjects.js [36m304[0m 1.749 ms - -[0m
+[0mGET /js/students.js [36m304[0m 1.986 ms - -[0m
+[0mGET /js/notices.js [36m304[0m 2.119 ms - -[0m
+[0mGET /js/academic.js [36m304[0m 3.560 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 152.181 ms - 282[0m
+[0mGET /api/notices [36m304[0m 22.359 ms - -[0m
+[0mGET /admin/users [36m304[0m 29.687 ms - -[0m
+[0mGET /api/classes [36m304[0m 29.744 ms - -[0m
+[0mGET /api/subjects [36m304[0m 33.979 ms - -[0m
+[0mGET /api/students [36m304[0m 37.757 ms - -[0m

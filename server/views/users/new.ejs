@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+    <%- include('../partials/navbar') %>
+
+        <div class="container mt-5">
+            <h2>Criar Novo Utilizador</h2>
+            <hr>
+
+            <% if (error) { %>
+                <div class="alert alert-danger" role="alert">
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <form action="/api/users" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Nome Completo</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Senha</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="role" class="form-label">Papel (Role)</label>
+                            <select class="form-select" id="role" name="role" required>
+                                <option value="" disabled selected>Selecione o Papel</option>
+                                <option value="admin">Administrador</option>
+                                <option value="teacher">Professor</option>
+                                <option value="student">Estudante</option>
+                                <option value="guardian">Encarregado</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Criar Utilizador</button>
+                        <a href="/users" class="btn btn-secondary">Cancelar</a>
+                    </form>
+        </div>
+
+        <%- include('../partials/footer') %>

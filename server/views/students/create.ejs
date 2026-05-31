@@ -1,0 +1,39 @@
+<%- include("../layout", { title: "Novo Aluno" }) %>
+
+<div class="container mt-4">
+  <h3>Novo Aluno</h3>
+
+  <form action="/students" method="POST">
+    <div class="mb-3">
+      <label class="form-label">Nome</label>
+      <input type="text" name="name" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Senha</label>
+      <input type="password" name="password" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Classe</label>
+      <input type="text" name="grade" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Encarregado</label>
+      <select name="guardian" class="form-select">
+        <% guardians.forEach(g => { %>
+          <option value="<%= g._id %>"><%= g.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <button class="btn btn-success">Salvar</button>
+    <a href="/students" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>

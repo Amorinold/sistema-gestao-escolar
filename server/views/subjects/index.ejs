@@ -1,0 +1,31 @@
+<%- include("../layout", { title: "Disciplinas" }) %>
+
+<div class="container mt-4">
+  <div class="d-flex justify-content-between mb-3">
+    <h3>Disciplinas</h3>
+    <a href="/subjects/create" class="btn btn-primary">
+      <i class="bi bi-plus"></i> Nova Disciplina
+    </a>
+  </div>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Nome</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% subjects.forEach((subject, i) => { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td><%= subject.name %></td>
+          <td>
+            <a href="/subjects/edit/<%= subject._id %>" class="btn btn-sm btn-warning">Editar</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

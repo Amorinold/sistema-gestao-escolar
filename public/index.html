@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nolder - Sistema Escolar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Nolder - Sistema Escolar</a>
+      <div class="d-flex align-items-center">
+        <span id="userNameDisplay" class="text-light me-3 fw-bold"></span>
+        <a href="#" class="text-light position-relative me-3" id="msg-badge-link" onclick="showMessageCenter()"
+          style="display:none;">
+          <i class="bi bi-envelope fs-4"></i>
+          <span class="position-absolute translate-middle badge rounded-pill bg-danger" id="unread-count-badge"
+            style="top:5px; left:95%; display:none;">
+            0
+          </span>
+        </a>
+        <button class="btn btn-danger btn-sm" id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <!-- Login -->
+    <div id="login-form">
+      <h2>Login Utilizador</h2>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email">
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password">
+      </div>
+      <button class="btn btn-primary" onclick="login()">Login</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display:none;">
+      <h2>Painel</h2>
+
+      <!-- Cards -->
+      <div class="row my-4" id="dashboard-stats">
+        <div class="col-md-3">
+          <div class="card shadow-sm p-3">
+            <h5><i class="bi bi-people"></i> Alunos</h5>
+            <p class="fs-3 fw-bold" id="students-count">0</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card shadow-sm p-3">
+            <h5><i class="bi bi-person-badge"></i> Professores</h5>
+            <p class="fs-3 fw-bold" id="teachers-count">0</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card shadow-sm p-3">
+            <h5><i class="bi bi-grid"></i> Turmas</h5>
+            <p class="fs-3 fw-bold" id="classes-count">0</p>
+          </div>
+        </div>
+        <div class="col-md-3 mb-3">
+          <div class="card shadow-sm p-3 h-100">
+            <h5><i class="bi bi-journal-bookmark"></i> Disciplinas</h5>
+            <p class="fs-3 fw-bold" id="subjects-count">0</p>
+          </div>
+        </div>
+        <div class="col-md-3 mb-3">
+          <div class="card shadow-sm p-3 h-100">
+            <h5><i class="bi bi-shield-check"></i> Encarregados</h5>
+            <p class="fs-3 fw-bold" id="guardians-count">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO DE UTILIZADORES (ADMIN) -->
+      <div id="admin-utilizadores">
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+          <h4>Utilizadores</h4>
+          <button class="btn btn-success" onclick="showUserForm()">
+            <i class="bi bi-plus-circle"></i> Novo Utilizador
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="users-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- FIM SEÇÃO UTILIZADORES -->
+
+      <!-- SEÇÃO DE TURMAS (ADMIN/PROFESSOR) -->
+      <div id="admin-turmas">
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+          <h4>Turmas</h4>
+          <button class="btn btn-primary" onclick="showClassForm()">
+            <i class="bi bi-plus-circle"></i> Nova Turma
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="classes-table">
+            <thead>
+              <tr>
+                <th>Nome da Turma</th>
+                <th>Ano Lectivo</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- FIM SEÇÃO TURMAS -->
+
+      <!-- SEÇÃO DE DISCIPLINAS (ADMIN) -->
+      <div id="admin-disciplinas" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+          <h4>Disciplinas</h4>
+          <button class="btn btn-warning text-dark" onclick="showSubjectForm()">
+            <i class="bi bi-plus-circle"></i> Nova Disciplina
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="subjects-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Código</th>
+                <th>Professor</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- FIM SEÇÃO DISCIPLINAS -->
+
+      <!-- SEÇÃO DE ALUNOS (ADMIN) -->
+      <div id="admin-alunos">
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+          <h4>Alunos (Matrículas)</h4>
+          <button class="btn btn-info text-white" onclick="showEnrollForm()">
+            <i class="bi bi-person-plus"></i> Matricular Aluno
+          </button>
+          <button class="btn btn-dark" onclick="showGuardianLinkForm()">
+            <i class="bi bi-link-45deg"></i> Ligar Encarregado
+          </button>
+        </div>
+        <table class="table" id="students-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Email</th>
+              <th>Turma</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <!-- FIM SEÇÃO ALUNOS -->
+
+      <!-- SEÇÃO DE AVISOS (ADMIN/PROFESSOR) -->
+      <div id="admin-avisos">
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+          <h4>Avisos</h4>
+          <button class="btn btn-warning" onclick="showNoticeForm()" id="btn-new-notice">
+            <i class="bi bi-plus-circle"></i> Novo Aviso
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="notices-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Conteúdo</th>
+                <th>Público</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- FIM SEÇÃO AVISOS -->
+
+      <!-- SEÇÃO FINANCEIRA (ADMIN) -->
+      <div id="admin-finance" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+          <h4>Gestão Financeira</h4>
+          <button class="btn btn-success" onclick="showFeeForm()">
+            <i class="bi bi-cash-coin"></i> Nova Cobrança
+          </button>
+        </div>
+        
+        <div class="row mb-4" id="finance-stats">
+          <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+              <div class="card-body">
+                <h5 class="card-title">Total Faturado</h5>
+                <p class="card-text fs-4 fw-bold" id="finance-expected">0 Kz</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+              <div class="card-body">
+                <h5 class="card-title">Total Recebido</h5>
+                <p class="card-text fs-4 fw-bold" id="finance-collected">0 Kz</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card text-white bg-danger mb-3">
+              <div class="card-body">
+                <h5 class="card-title">Falta Receber</h5>
+                <p class="card-text fs-4 fw-bold" id="finance-pending">0 Kz</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table" id="fees-table">
+            <thead>
+              <tr>
+                <th>Estudante</th>
+                <th>Título</th>
+                <th>Mês/Ano</th>
+                <th>Valor</th>
+                <th>Vencimento</th>
+                <th>Estado</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- FIM SEÇÃO FINANCEIRA -->
+
+      <!-- SEÇÃO DE CALENDÁRIO (TODOS) -->
+      <div id="calendar-section">
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+          <h4>Calendário Escolar (Aulas e Provas)</h4>
+          <button class="btn btn-primary" onclick="showCalendarForm()" id="btn-new-event" style="display:none;">
+            <i class="bi bi-calendar-plus"></i> Novo Evento
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="calendar-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Hora</th>
+                <th>Evento</th>
+                <th>Tipo</th>
+                <th>Turma/Disciplina</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- FIM SEÇÃO CALENDÁRIO -->
+
+      <!-- SEÇÃO NOTAS (PROFESSOR) -->
+      <div id="teacher-grades" style="display:none;">
+        <div class="mt-5 mb-3">
+          <h4>Gestão de Notas</h4>
+          <div class="row g-2">
+            <div class="col-md-4">
+              <select class="form-select" id="gradeClassSelect" onchange="loadGradeSubjects()">
+                <option value="" selected disabled>Selecione a Turma</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <select class="form-select" id="gradeSubjectSelect" onchange="loadGradeStudents()" disabled>
+                <option value="" selected disabled>Selecione a Disciplina</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-outline-danger w-100" id="btn-generate-pauta" onclick="downloadPauta()"
+                style="display:none;">
+                <i class="bi bi-file-earmark-pdf"></i> Gerar Pauta
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="grade-entry-area" style="display:none;">
+          <table class="table table-bordered">
+            <thead class="table-dark">
+              <tr>
+                <th>Estudante</th>
+                <th>Nota (0-20)</th>
+                <th>Trimestre</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="grade-students-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- FIM SEÇÃO NOTAS -->
+
+      <!-- SEÇÃO PRESENÇAS (PROFESSOR) -->
+      <div id="teacher-attendance" style="display:none;">
+        <div class="mt-5 mb-3">
+          <h4>Registo de Presenças</h4>
+          <div class="row g-2">
+            <div class="col-md-4">
+              <select class="form-select" id="attendanceClassSelect" onchange="loadAttendanceSubjects()">
+                <option value="" selected disabled>Selecione a Turma</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <select class="form-select" id="attendanceSubjectSelect" onchange="loadAttendanceStudents()" disabled>
+                <option value="" selected disabled>Selecione a Disciplina</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <input type="date" class="form-control" id="attendanceDate"
+                value="${new Date().toISOString().split('T')[0]}" onchange="loadAttendanceStudents()">
+            </div>
+          </div>
+        </div>
+
+        <div id="attendance-entry-area" style="display:none;">
+          <table class="table table-bordered">
+            <thead class="table-dark">
+              <tr>
+                <th>Estudante</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-students-tbody"></tbody>
+          </table>
+          <button class="btn btn-success mt-2" onclick="saveAllAttendance()">Salvar Chamada</button>
+        </div>
+      </div>
+      <!-- FIM SEÇÃO PRESENÇAS -->
+
+      <!-- SEÇÃO MATERIAIS DE ESTUDO (PROFESSOR) -->
+      <div id="teacher-materials" style="display:none;">
+        <div class="mt-5 mb-3 d-flex justify-content-between align-items-center">
+          <h4>Materiais de Estudo</h4>
+          <button class="btn btn-primary btn-sm" onclick="showMaterialForm()">
+            <i class="bi bi-file-earmark-arrow-up"></i> Carregar Novo
+          </button>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <select class="form-select" id="materialClassSelect" onchange="loadMaterialSubjects()">
+              <option value="" selected disabled>Filtrar por Turma</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <select class="form-select" id="materialSubjectSelect" onchange="loadMaterials()" disabled>
+              <option value="" selected disabled>Selecione a Disciplina</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table" id="teacher-materials-table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Ficheiro</th>
+                <th>Data</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- FIM SEÇÃO MATERIAIS (PROFESSOR) -->
+
+      <!-- SEÇÃO MINHAS NOTAS (ESTUDANTE) -->
+      <div id="student-grades" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+          <h4>Minhas Notas</h4>
+          <button class="btn btn-outline-danger btn-sm" onclick="downloadBoletim()">
+            <i class="bi bi-file-earmark-pdf"></i> Gerar Boletim PDF
+          </button>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Disciplina</th>
+              <th class="text-center">1º Trim</th>
+              <th class="text-center">2º Trim</th>
+              <th class="text-center">3º Trim</th>
+            </tr>
+          </thead>
+          <tbody id="student-grades-tbody"></tbody>
+        </table>
+      </div>
+      <!-- FIM SEÇÃO MINHAS NOTAS -->
+
+      <!-- SEÇÃO MINHAS PRESENÇAS (ESTUDANTE) -->
+      <div id="student-attendance" style="display:none;">
+        <div class="mt-5 mb-3">
+          <h4>Minhas Presenças</h4>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Disciplina</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="student-attendance-tbody"></tbody>
+        </table>
+      </div>
+      <!-- FIM SEÇÃO MINHAS PRESENÇAS -->
+
+      <!-- SEÇÃO MEUS MATERIAIS (ESTUDANTE) -->
+      <div id="student-materials" style="display:none;">
+        <div class="mt-5 mb-3">
+          <h4>Materiais de Estudo Disponíveis</h4>
+          <p class="text-muted">Aceda aos recursos partilhados pelos seus professores.</p>
+        </div>
+        <div id="student-materials-list" class="row g-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <!-- FIM SEÇÃO MEUS MATERIAIS -->
+
+      <!-- SEÇÃO ENCARREGADO (FILHOS) -->
+      <div id="guardian-dashboard" style="display:none;">
+        <div class="mt-5 mb-3">
+          <h4>Meus Educandos</h4>
+          <p class="text-muted">Acompanhe o desempenho acadêmico dos seus filhos.</p>
+        </div>
+        <div class="row" id="guardian-children-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+    <!-- FIM DASHBOARD -->
+
+    <!-- FORMULÁRIO DE CRIAÇÃO DE UTILIZADOR -->
+    <div id="user-form" style="display:none;">
+      <h2 id="user-form-title">Criar Novo Utilizador</h2>
+      <hr>
+      <div id="user-form-message" class="alert" style="display:none;"></div>
+
+      <form id="createUserForm">
+        <input type="hidden" id="userId">
+        <div class="mb-3">
+          <label for="userName" class="form-label">Nome Completo</label>
+          <input type="text" class="form-control" id="userName" required>
+        </div>
+        <div class="mb-3">
+          <label for="userEmail" class="form-label">Email</label>
+          <input type="email" class="form-control" id="userEmail" required>
+        </div>
+        <div class="mb-3">
+          <label for="userPassword" class="form-label">Senha</label>
+          <input type="password" class="form-control" id="userPassword" required>
+        </div>
+        <div class="mb-3">
+          <label for="userRole" class="form-label">Papel (Role)</label>
+          <select class="form-select" id="userRole" required>
+            <option value="" disabled selected>Selecione o Papel</option>
+            <option value="admin">Administrador</option>
+            <option value="teacher">Professor</option>
+            <option value="student">Estudante</option>
+            <option value="guardian">Encarregado</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Criar Utilizador</button>
+        <button type="button" class="btn btn-secondary" onclick="showDashboard()">Voltar</button>
+      </form>
+    </div>
+    <!-- FIM FORMULÁRIO DE CRIAÇÃO DE UTILIZADOR -->
+    <!-- FORMULÁRIO DE CRIAÇÃO DE TURMA -->
+    <div id="class-form" style="display:none;">
+      <h2 id="class-form-title">Criar Nova Turma</h2>
+      <hr>
+      <form id="createClassForm">
+        <input type="hidden" id="classId">
+        <div class="mb-3">
+          <label for="className" class="form-label">Nome da Turma</label>
+          <input type="text" class="form-control" id="className" required>
+        </div>
+        <div class="mb-3">
+          <label for="classYear" class="form-label">Ano Escolar</label>
+          <input type="number" class="form-control" id="classYear" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Criar Turma</button>
+        <button type="button" class="btn btn-secondary" onclick="showDashboard()">Voltar</button>
+      </form>
+    </div>
+
+    <!-- Gestor de Disciplinas da Turma -->
+    <div id="class-subjects-manager" style="display:none;">
+      <h2 id="manage-class-title">Gerir Disciplinas da Turma</h2>
+      <hr>
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5>Atribuir Nova Disciplina</h5>
+          <form id="assignSubjectForm" class="row g-3">
+            <input type="hidden" id="manageClassId">
+            <div class="col-md-5">
+              <label class="form-label">Disciplina</label>
+              <select id="assignSubjectSelect" class="form-select" required>
+                <option value="">Selecione...</option>
+              </select>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">Professor</label>
+              <select id="assignTeacherSelect" class="form-select" required>
+                <option value="">Selecione...</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+              <button type="submit" class="btn btn-success w-100 text-nowrap">Adicionar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <h5>Disciplinas Atuais</h5>
+      <div class="table-responsive">
+        <table class="table" id="class-assignments-table">
+          <thead>
+            <tr>
+              <th>Disciplina</th>
+              <th>Professor</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Listagem dinâmica -->
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="showDashboard()">Voltar</button>
+    </div>
+
+    <!-- FORMULÁRIO DE MATRÍCULA -->
+    <div id="enroll-form" style="display:none;">
+      <h2 id="enroll-form-title">Matricular Aluno</h2>
+      <hr>
+      <form id="createEnrollForm">
+        <input type="hidden" id="enrollmentId">
+        <div class="mb-3">
+          <label for="enrollUserSelect" class="form-label">Selecione o Aluno (Usuário)</label>
+          <select class="form-select" id="enrollUserSelect" required>
+            <!-- Populated by JS -->
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="enrollClassSelect" class="form-label">Selecione a Turma</label>
+          <select class="form-select" id="enrollClassSelect" required>
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Matricular</button>
+        <button type="button" class="btn btn-secondary" onclick="showDashboard()">Voltar</button>
+      </form>
+    </div>
+    <!-- FIM FORMULÁRIO DE MATRÍCULA -->
+
+    <!-- FORMULÁRIO DE VÍNCULO DE ENCARREGADO -->
+    <div id="guardian-link-form" style="display:none;">
+      <h2>Ligar Encarregado a Estudante</h2>
+      <hr>
+      <form id="createGuardianLinkForm">
+        <div class="mb-3">
+          <label for="guardianUserSelect" class="form-label">Selecione o Encarregado (Usuário)</label>
+          <select class="form-select" id="guardianUserSelect" required>
+            <!-- Populated by JS -->
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="linkedStudentSelect" class="form-label">Selecione o Estudante</label>
+          <select class="form-select" id="linkedStudentSelect" required>
+            <!-- Populated by JS -->
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="guardianPhone" class="form-label">Telefone</label>
+          <input type="text" class="form-control" id="guardianPhone" required>
+        </div>
+        <div class="mb-3">
+          <label for="guardianRelationship" class="form-label">Parentesco</label>
+          <select class="form-select" id="guardianRelationship" required>
+            <option value="pai">Pai</option>
+            <option value="mãe">Mãe</option>
+            <option value="tutor" selected>Tutor</option>
+            <option value="avô">Avô</option>
+            <option value="avó">Avó</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Vincular</button>
+        <button type="button" class="btn btn-secondary" onclick="showDashboard()">Voltar</button>
+      </form>
+    </div>
+    <!-- FIM FORMULÁRIO DE VÍNCULO DE ENCARREGADO -->
+
+    <!-- FORMULÁRIO DE CRIAÇÃO DE DISCIPLINA -->
+    <div id="subject-form" style="display:none;">
+      <h2 id="subject-form-title">Criar Nova Disciplina</h2>
+      <hr>
+      <form id="createSubjectForm">
+        <input type="hidden" id="subjectId">
+        <div class="mb-3">
+          <label for="subjectName" class="form-label">Nome da Disciplina</label>
+          <input type="text" class="form-control" id="subjectName" required>
+        </div>
+        <div class="mb-3">
+          <label for="subjectCode" class="form-label">Código</label>
+          <input type="text" class="form-control" id="subjectCode" required>
+        </div>
+        <div class="mb-3">
+          <label for="subjectTeacherSelect" class="form-label">Professor</label>
+          <select class="form-select" id="subjectTeacherSelect" required>
+            <option value="" disabled selected>Selecione um Professor</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Criar Disciplina</button>
+        <button type="button" class="btn btn-secondary" onclick="showDashboard()">Voltar</button>
+      </form>
+    </div>
+    <!-- FIM FORMULÁRIO DE CRIAÇÃO DE DISCIPLINA -->
+
+    <!-- FORMULÁRIO DE CRIAÇÃO DE AVISO -->
+    <div id="notice-form" style="display:none;">
+      <h2 id="notice-form-title">Criar Novo Aviso</h2>
+      <hr>
+      <form id="createNoticeForm">
+        <input type="hidden" id="noticeId">
+        <div class="mb-3">
+          <label for="noticeTitle" class="form-label">Título</label>
+          <input type="text" class="form-control" id="noticeTitle" required>
+        </div>
+        <div class="mb-3">
+          <label for="noticeContent" class="form-label">Conteúdo</label>
+          <textarea class="form-control" id="noticeContent" rows="3" required></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="noticeAudience" class="form-label">Público-alvo</label>
+          <select class="form-select" id="noticeAudience" required>
+            <option value="all" selected>Todos</option>
+            <option value="teachers">Professores</option>
+            <option value="students">Estudantes</option>
+            <option value="guardians">Encarregados</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Criar Aviso</button>
+        <button type="button" class="btn btn-secondary" onclick="showDashboard()">Voltar</button>
+      </form>
+    </div>
+    <!-- FORMULÁRIO DE CALENDÁRIO -->
+    <div id="calendar-form" style="display:none;">
+      <h2 id="calendar-form-title">Criar Novo Evento</h2>
+      <hr>
+      <form id="createCalendarEventForm">
+        <input type="hidden" id="eventId">
+        <div class="mb-3">
+          <label for="eventTitle" class="form-label">Título do Evento</label>
+          <input type="text" class="form-control" id="eventTitle" required
+            placeholder="Ex: Prova de Mat, Aula Extra...">
+        </div>
+        <div class="mb-3">
+          <label for="eventDescription" class="form-label">Descrição (Opcional)</label>
+          <textarea class="form-control" id="eventDescription" rows="2"></textarea>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="eventDate" class="form-label">Data</label>
+            <input type="date" class="form-control" id="eventDate" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="eventTime" class="form-label">Hora (Opcional)</label>
+            <input type="time" class="form-control" id="eventTime">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="eventType" class="form-label">Tipo</label>
+          <select class="form-select" id="eventType" required>
+            <option value="aula">Aula</option>
+            <option value="prova">Prova</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label for="eventClassSelect" class="form-label">Turma (Opcional)</label>
+            <select class="form-select" id="eventClassSelect">
+              <option value="">Geral / Todas</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="eventSubjectSelect" class="form-label">Disciplina (Opcional)</label>
+            <select class="form-select" id="eventSubjectSelect" disabled>
+              <option value="">Selecione a Turma primeiro</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="eventTeacherSelect" class="form-label">Professor (Opcional)</label>
+            <select class="form-select" id="eventTeacherSelect">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-save-event">Salvar Evento</button>
+        <button type="button" class="btn btn-secondary" onclick="showDashboard()">Voltar</button>
+      </form>
+    </div>
+
+    <!-- FORMULÁRIO DE MATERIAL DE ESTUDO -->
+    <div id="material-form" style="display:none;">
+      <h2>Carregar Material de Estudo</h2>
+      <hr>
+      <form id="uploadMaterialForm">
+        <div class="mb-3">
+          <label class="form-label">Título</label>
+          <input type="text" class="form-control" id="materialTitle" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Descrição (Opcional)</label>
+          <textarea class="form-control" id="materialDescription" rows="2"></textarea>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Turma</label>
+            <select class="form-select" id="uploadMatClassSelect" onchange="loadUploadMatSubjects()" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Disciplina</label>
+            <select class="form-select" id="uploadMatSubjectSelect" required disabled>
+              <option value="">Selecione a Turma primeiro</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Ficheiro (PDF, Doc, Image...)</label>
+          <input type="file" class="form-control" id="materialFile" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Carregar</button>
+        <button type="button" class="btn btn-secondary" onclick="showDashboard()">Voltar</button>
+      </form>
+    </div>
+    <!-- FIM FORMULÁRIO DE MATERIAL -->
+
+    <!-- FORMULÁRIO DE COBRANÇA (FEE) -->
+    <div id="fee-form" style="display:none;">
+      <h2>Emitir Nova Cobrança</h2>
+      <hr>
+      <form id="createFeeForm">
+        <div class="mb-3">
+          <label class="form-label">Estudante</label>
+          <select class="form-select" id="feeStudentSelect" required>
+            <option value="">Selecione...</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Título da Cobrança</label>
+          <input type="text" class="form-control" id="feeTitle" required placeholder="Ex: Propina de Abril">
+        </div>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Valor (Kz)</label>
+            <input type="number" class="form-control" id="feeAmount" required>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Mês</label>
+            <select class="form-select" id="feeMonth" required>
+              <option value="Janeiro">Janeiro</option>
+              <option value="Fevereiro">Fevereiro</option>
+              <option value="Março">Março</option>
+              <option value="Abril">Abril</option>
+              <option value="Maio">Maio</option>
+              <option value="Junho">Junho</option>
+              <option value="Julho">Julho</option>
+              <option value="Agosto">Agosto</option>
+              <option value="Setembro">Setembro</option>
+              <option value="Outubro">Outubro</option>
+              <option value="Novembro">Novembro</option>
+              <option value="Dezembro">Dezembro</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Ano</label>
+            <input type="number" class="form-control" id="feeYear" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Data de Vencimento</label>
+          <input type="date" class="form-control" id="feeDueDate" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Emitir Cobrança</button>
+        <button type="button" class="btn btn-secondary" onclick="showAdminFinance()">Voltar</button>
+      </form>
+    </div>
+    <!-- FIM FORMULÁRIO COBRANÇA -->
+
+    <!-- FORMULÁRIO DE PAGAMENTO (PAYMENT) -->
+    <div id="payment-form" style="display:none;">
+      <h2>Registar Pagamento</h2>
+      <hr>
+      <form id="createPaymentForm">
+        <input type="hidden" id="paymentFeeId">
+        <div class="mb-3">
+          <label class="form-label">Valor a Pagar (Kz)</label>
+          <input type="number" class="form-control" id="paymentAmount" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Método de Pagamento</label>
+          <select class="form-select" id="paymentMethod" required>
+            <option value="Numerário">Numerário</option>
+            <option value="Multicaixa">Multicaixa</option>
+            <option value="Transferência">Transferência</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-success">Confirmar Pagamento</button>
+        <button type="button" class="btn btn-secondary" onclick="showAdminFinance()">Cancelar</button>
+      </form>
+    </div>
+    <!-- FIM FORMULÁRIO PAGAMENTO -->
+    <!-- SEÇÃO MENSAGENS -->
+    <div id="message-center" style="display:none;">
+      <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+        <h4><i class="bi bi-chat-dots"></i> Central de Mensagens</h4>
+        <button class="btn btn-primary" onclick="showComposeForm()">
+          <i class="bi bi-pencil-square"></i> Nova Mensagem
+        </button>
+      </div>
+
+      <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-header bg-white border-0 py-3">
+          <ul class="nav nav-pills card-header-pills" id="messageTabs">
+            <li class="nav-item">
+              <a class="nav-link active" href="#" id="inbox-pill" onclick="switchMsgTab('inbox')">Recebidas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" id="sent-pill" onclick="switchMsgTab('sent')">Enviadas</a>
+            </li>
+          </ul>
+        </div>
+        <div class="card-body p-0">
+          <div id="inbox-view" class="list-group list-group-flush">
+            <!-- Populated by JS -->
+          </div>
+          <div id="sent-view" class="list-group list-group-flush" style="display:none;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-secondary mt-3" onclick="showDashboard()">Voltar ao Início</button>
+    </div>
+
+    <!-- FORMULÁRIO COMPOR MENSAGEM -->
+    <div id="compose-message-form" style="display:none;">
+      <h4 id="message-form-title">Nova Mensagem</h4>
+      <hr>
+      <form id="composeMessageForm">
+        <div class="mb-3">
+          <label class="form-label">Destinatário</label>
+          <select class="form-select" id="messageRecipient" required>
+            <option value="">Selecione...</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Assunto</label>
+          <input type="text" class="form-control" id="messageSubject" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mensagem</label>
+          <textarea class="form-control" id="messageContent" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar</button>
+        <button type="button" class="btn btn-secondary" onclick="showMessageCenter()">Cancelar</button>
+      </form>
+    </div>
+    <!-- FIM SEÇÕES MENSAGENS -->
+
+
+
+    <!-- Core Logic -->
+    <script src="js/globals.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/classes.js"></script>
+    <script src="js/students.js"></script>
+    <script src="js/subjects.js"></script>
+    <script src="js/notices.js"></script>
+    <script src="js/academic.js"></script>
+    <script src="js/guardians.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/materials.js"></script>
+    <script src="js/messages.js"></script>
+    <script src="js/finance.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.
